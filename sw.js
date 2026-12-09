@@ -1,4 +1,4 @@
-const CACHE_NAME = 'carpeta-virtual-v5'; // <-- Recuerda subir la versión
+const CACHE_NAME = 'carpeta-virtual-v2';
 
 const ARCHIVOS_OFFLINE = [
   './',
@@ -43,15 +43,14 @@ self.addEventListener('activate', event => {
   );
 });
 
-// NETWORK FIRST
+// NETWORK FIRST SIN CACHÉ HTTP Y CON SOPORTE OFFLINE PARA ?v=1
 self.addEventListener('fetch', event => {
-  // Solo procesar peticiones GET dentro de tu propio origen (ignora Google Apps Script y extensiones)
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
     return;
   }
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then(response => {
         if (response && response.status === 200) {
           const responseClone = response.clone();
@@ -61,6 +60,6 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });
