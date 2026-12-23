@@ -476,11 +476,8 @@
           </div>
           <span class="doc-arrow">›</span>
         </a>
-      </div>
 
-      <!-- 3. CONTRATOS Y DOCUMENTOS -->
-      <div class="section-title" id="secContratosTitulo">Contratos y Documentos</div>
-      <div class="docs-list">
+        <!-- Contrarecibos dentro de Vouchers -->
         <a id="btnContrarecibos" href="contrarecibos.pdf" target="_blank" class="doc-item">
           <div class="doc-left">
             <span>📑</span>
@@ -489,7 +486,11 @@
           </div>
           <span class="doc-arrow">›</span>
         </a>
+      </div>
 
+      <!-- 3. CONTRATOS Y DOCUMENTOS -->
+      <div class="section-title" id="secContratosTitulo">Contratos y Documentos</div>
+      <div class="docs-list">
         <a id="btnContratos" href="contratos.pdf" target="_blank" class="doc-item">
           <div class="doc-left">
             <span>✒️</span>
@@ -626,9 +627,9 @@
     tieneVouchersQFS: true,
     tieneVouchersSalvandoVidas: false,
     tieneVouchersArita: false,
+    tieneContrarecibos: true,
 
     // Contratos y Documentos
-    tieneContrarecibos: true,
     tieneContratos: false,
     tieneNda: true,
     tieneCis: true,
@@ -641,7 +642,6 @@
   }
 
   function aplicarConfiguracionDocumentos() {
-    // Mapeo de cada bandera con su ID en el HTML
     const mapa = [
       { id: "btnCedula", activo: DOCUMENTOS_ACTIVOS.tieneCedula },
       { id: "btnPasaporte", activo: DOCUMENTOS_ACTIVOS.tienePasaporte },
@@ -679,7 +679,8 @@
       !DOCUMENTOS_ACTIVOS.tieneVouchersActivacion &&
       !DOCUMENTOS_ACTIVOS.tieneVouchersQFS &&
       !DOCUMENTOS_ACTIVOS.tieneVouchersSalvandoVidas &&
-      !DOCUMENTOS_ACTIVOS.tieneVouchersArita
+      !DOCUMENTOS_ACTIVOS.tieneVouchersArita &&
+      !DOCUMENTOS_ACTIVOS.tieneContrarecibos
     ) {
       titVouchers.classList.add("hidden");
     }
@@ -687,7 +688,6 @@
     const titContratos = document.getElementById("secContratosTitulo");
     if (
       titContratos &&
-      !DOCUMENTOS_ACTIVOS.tieneContrarecibos &&
       !DOCUMENTOS_ACTIVOS.tieneContratos &&
       !DOCUMENTOS_ACTIVOS.tieneNda &&
       !DOCUMENTOS_ACTIVOS.tieneCis &&
@@ -881,8 +881,8 @@
       { nombre: "Vouchers QFS", archivo: "vouchers_qfs.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersQFS },
       { nombre: "Vouchers Salvando Vidas", archivo: "vouchers_salvando_vidas.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersSalvandoVidas },
       { nombre: "Vouchers Arita la Plebeya", archivo: "vouchers_arita_la_plebeya.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersArita },
-      // Contratos y Documentos
       { nombre: "Contrarecibos", archivo: "contrarecibos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneContrarecibos },
+      // Contratos y Documentos
       { nombre: "Contratos", archivo: "contratos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneContratos },
       { nombre: "Acuerdo de Confidencialidad (NDA)", archivo: "nda.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneNda },
       { nombre: "CIS", archivo: "cis.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneCis },
